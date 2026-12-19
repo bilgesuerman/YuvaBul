@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YuvaBul · Bağış sonucu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" style="text-decoration:none;color:inherit">
+    <span class="logo">🏠</span>
+    <div><h1>YuvaBul</h1><p data-p="secure">🔒 Güvenli bağış ödemesi</p></div>
+  </a>
+</header>
+
+<div class="narrow">
+  <main class="card result-card">
+    <div class="result-icon" id="icon"></div>
+    <h2 id="title" style="margin:0"></h2>
+    <p class="muted" id="text" style="margin:8px 0 0"></p>
+
+    <table class="summary-table" id="summary" hidden>
+      <tr><td data-p="merchant">Alıcı</td><td id="sMerchant"></td></tr>
+      <tr id="rowAnimal" hidden><td data-p="for">Destek</td><td id="sAnimal"></td></tr>
+      <tr><td data-p="items">Bağış</td><td id="sItems"></td></tr>
+      <tr><td data-p="amount">Tutar</td><td id="sAmount"></td></tr>
+      <tr><td data-p="card">Kart</td><td id="sCard"></td></tr>
+      <tr><td data-p="ref">Referans</td><td id="sRef" class="small"></td></tr>
+    </table>
+
+    <a class="primary full btn-link" href="/" data-p="back">YuvaBul'a dön</a>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='pay.js') }}"></script>
+<script>PayPages.result();</script>
+</body>
+</html>

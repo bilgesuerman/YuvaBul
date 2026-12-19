@@ -1,0 +1,98 @@
+[
+  {
+    "id": "a01", "name": "Karamel", "species": "dog", "sex": "female", "age_years": 3, "size": "medium",
+    "energy": 3, "alone_hours": 6, "needs_garden": false, "experience_needed": false,
+    "good_with_kids": true, "good_with_dogs": true, "good_with_cats": false, "grooming": "low",
+    "town": "Lefkoşa", "emoji": "🐕",
+    "personality": {"tr": "Sakin, insan canlısı, tasmayla yürümeyi biliyor. Kedileri kovalamayı seviyor.", "en": "Calm and people-loving, walks well on a leash. Likes to chase cats."},
+    "health": {"tr": "Aşıları tam, kısırlaştırılmış.", "en": "Fully vaccinated, spayed."}
+  },
+  {
+    "id": "a02", "name": "Zeytin", "species": "cat", "sex": "male", "age_years": 2, "size": "small",
+    "energy": 2, "alone_hours": 10, "needs_garden": false, "experience_needed": false,
+    "good_with_kids": true, "good_with_dogs": false, "good_with_cats": true, "grooming": "low",
+    "town": "Girne", "emoji": "🐈‍⬛",
+    "personality": {"tr": "Bağımsız ama akşamları kucak arıyor. Daire hayatına çok uygun.", "en": "Independent but a lap cat in the evenings. Perfect for apartment life."},
+    "health": {"tr": "Aşılı, kısırlaştırılmış, FIV negatif.", "en": "Vaccinated, neutered, FIV negative."}
+  },
+  {
+    "id": "a03", "name": "Hellim", "species": "dog", "sex": "male", "age_years": 1, "size": "large",
+    "energy": 5, "alone_hours": 3, "needs_garden": true, "experience_needed": true,
+    "good_with_kids": true, "good_with_dogs": true, "good_with_cats": false, "grooming": "medium",
+    "town": "Gazimağusa", "emoji": "🐕‍🦺",
+    "personality": {"tr": "Enerji topu genç bir çoban karışımı. Koşmaya, eğitime ve bahçeye ihtiyacı var.", "en": "A young shepherd mix full of energy. Needs running, training and a garden."},
+    "health": {"tr": "Aşılı, kısırlaştırılmış.", "en": "Vaccinated, neutered."}
+  },
+  {
+    "id": "a04", "name": "Pamuk", "species": "cat", "sex": "female", "age_years": 9, "size": "small",
+    "energy": 1, "alone_hours": 10, "needs_garden": false, "experience_needed": false,
+    "good_with_kids": false, "good_with_dogs": false, "good_with_cats": true, "grooming": "high",
+    "town": "Lefkoşa", "emoji": "🐈",
+    "personality": {"tr": "Yaşlı, çok sakin bir hanımefendi. Gürültüden hoşlanmaz, sessiz bir ev arıyor.", "en": "A calm senior lady. Dislikes noise and is looking for a quiet home."},
+    "health": {"tr": "Böbrek diyeti uygulanıyor, düzenli kontrol gerekli.", "en": "On a kidney diet, needs regular vet checks."}
+  },
+  {
+    "id": "a05", "name": "Limon", "species": "dog", "sex": "female", "age_years": 0.5, "size": "small",
+    "energy": 4, "alone_hours": 2, "needs_garden": false, "experience_needed": false,
+    "good_with_kids": true, "good_with_dogs": true, "good_with_cats": true, "grooming": "low",
+    "town": "Güzelyurt", "emoji": "🐶",
+    "personality": {"tr": "Oyuncu yavru. Herkesle anlaşıyor ama tuvalet ve yalnız kalma eğitimi gerekiyor.", "en": "Playful puppy who gets along with everyone, but still needs house and alone-time training."},
+    "health": {"tr": "İlk aşıları yapıldı, kısırlaştırma randevusu var.", "en": "First vaccines done, spay appointment booked."}
+  },
+  {
+    "id": "a06", "name": "Duman", "species": "cat", "sex": "male", "age_years": 4, "size": "medium",
+    "energy": 3, "alone_hours": 9, "needs_garden": false, "experience_needed": false,
+    "good_with_kids": true, "good_with_dogs": true, "good_with_cats": true, "grooming": "medium",
+    "town": "İskele", "emoji": "🐈",
+    "personality": {"tr": "Köpeklerle büyümüş, sosyal ve meraklı bir tekir. Çocuklarla oynamayı seviyor.", "en": "A social, curious tabby raised with dogs. Loves playing with children."},
+    "health": {"tr": "Aşılı, kısırlaştırılmış.", "en": "Vaccinated, neutered."}
+  },
+  {
+    "id": "a07", "name": "Boncuk", "species": "dog", "sex": "female", "age_years": 8, "size": "small",
+    "energy": 1, "alone_hours": 7, "needs_garden": false, "experience_needed": false,
+    "good_with_kids": true, "good_with_dogs": true, "good_with_cats": true, "grooming": "medium",
+    "town": "Girne", "emoji": "🐕",
+    "personality": {"tr": "Yaşlı, uysal, kısa yürüyüşlerle mutlu. Kanepe arkadaşı arıyor.", "en": "A gentle senior, happy with short walks. Looking for a sofa buddy."},
+    "health": {"tr": "Hafif eklem sorunu var, takviye kullanıyor.", "en": "Mild joint issues, takes supplements."}
+  },
+  {
+    "id": "a08", "name": "Şeftali", "species": "cat", "sex": "female", "age_years": 0.4, "size": "small",
+    "energy": 5, "alone_hours": 5, "needs_garden": false, "experience_needed": false,
+    "good_with_kids": true, "good_with_dogs": true, "good_with_cats": true, "grooming": "low",
+    "town": "Gazimağusa", "emoji": "🐱",
+    "personality": {"tr": "Hiperaktif yavru kedi. Oyun arkadaşı olan bir eve çok yakışır.", "en": "A hyperactive kitten. Would thrive in a home with a playmate."},
+    "health": {"tr": "İlk aşıları yapıldı.", "en": "First vaccines done."}
+  },
+  {
+    "id": "a09", "name": "Kont", "species": "dog", "sex": "male", "age_years": 5, "size": "large",
+    "energy": 3, "alone_hours": 6, "needs_garden": true, "experience_needed": true,
+    "good_with_kids": false, "good_with_dogs": false, "good_with_cats": false, "grooming": "low",
+    "town": "Lefkoşa", "emoji": "🐕",
+    "personality": {"tr": "Sadık ama seçici. Tek hayvan olarak, deneyimli ve sakin bir yetişkinle yaşamalı.", "en": "Loyal but selective. Should be the only pet, living with a calm, experienced adult."},
+    "health": {"tr": "Aşılı, kısırlaştırılmış, sağlıklı.", "en": "Vaccinated, neutered, healthy."}
+  },
+  {
+    "id": "a10", "name": "Mısır", "species": "dog", "sex": "male", "age_years": 2, "size": "medium",
+    "energy": 4, "alone_hours": 5, "needs_garden": false, "experience_needed": false,
+    "good_with_kids": true, "good_with_dogs": true, "good_with_cats": true, "grooming": "low",
+    "town": "İskele", "emoji": "🐕",
+    "personality": {"tr": "Neşeli, sahil yürüyüşlerine bayılan bir sokak köpeği. Aktif bir aileye uygun.", "en": "A cheerful street dog who loves beach walks. Great for an active family."},
+    "health": {"tr": "Aşılı, kısırlaştırılmış.", "en": "Vaccinated, neutered."}
+  },
+  {
+    "id": "a11", "name": "Lokum", "species": "cat", "sex": "female", "age_years": 6, "size": "small",
+    "energy": 2, "alone_hours": 10, "needs_garden": false, "experience_needed": false,
+    "good_with_kids": true, "good_with_dogs": false, "good_with_cats": false, "grooming": "low",
+    "town": "Güzelyurt", "emoji": "🐈",
+    "personality": {"tr": "Evin tek kedisi olmak istiyor. Sakin, sevecen, uzun saatler yalnız kalabiliyor.", "en": "Wants to be the only cat. Calm, affectionate, fine alone for long hours."},
+    "health": {"tr": "Aşılı, kısırlaştırılmış, üç bacaklı ama çok hareketli.", "en": "Vaccinated, spayed, three-legged but very mobile."}
+  },
+  {
+    "id": "a12", "name": "Tarçın", "species": "dog", "sex": "female", "age_years": 4, "size": "medium",
+    "energy": 2, "alone_hours": 8, "needs_garden": false, "experience_needed": false,
+    "good_with_kids": true, "good_with_dogs": true, "good_with_cats": true, "grooming": "low",
+    "town": "Lefkoşa", "emoji": "🐕",
+    "personality": {"tr": "Utangaç başlangıçlardan sonra çok bağlanan, sakin bir dişi. Ev hayatına alışkın.", "en": "Shy at first, then deeply attached. Calm and used to indoor life."},
+    "health": {"tr": "Aşılı, kısırlaştırılmış.", "en": "Vaccinated, spayed."}
+  }
+]

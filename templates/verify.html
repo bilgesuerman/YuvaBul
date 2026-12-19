@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YuvaBul · SMS doğrulama</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<!-- On-screen SMS notification: shown only in demo / dev mode, when the server returns the code -->
+<div class="sms" id="sms" role="status" aria-live="polite">
+  <div class="sms-head"><span class="sms-icon">✉</span><span data-p="sms_head">MESAJLAR · şimdi</span></div>
+  <div id="smsBody"></div>
+  <div class="sms-hint" data-p="sms_hint">Kodu doldurmak için dokun</div>
+</div>
+
+<header class="top">
+  <a class="brand" href="/" style="text-decoration:none;color:inherit">
+    <span class="logo">🏠</span>
+    <div><h1>YuvaBul</h1><p data-p="secure">🔒 Güvenli bağış ödemesi</p></div>
+  </a>
+</header>
+
+<div class="narrow">
+  <main class="card relative" id="otpCard">
+    <div class="secure-head">
+      <div class="shield">🛡️</div>
+      <div>
+        <h1 data-p="v_title">Bağışını onayla</h1>
+        <div class="muted small" data-p="v_sub">3D Secure · Tek kullanımlık SMS kodu</div>
+      </div>
+    </div>
+
+    <table class="summary-table">
+      <tr><td data-p="merchant">Alıcı</td><td id="sMerchant">—</td></tr>
+      <tr id="rowAnimal" hidden><td data-p="for">Destek</td><td id="sAnimal"></td></tr>
+      <tr class="amount"><td data-p="amount">Tutar</td><td id="sAmount">—</td></tr>
+      <tr><td data-p="card">Kart</td><td id="sCard">—</td></tr>
+      <tr><td data-p="date">Tarih</td><td id="sDate">—</td></tr>
+    </table>
+
+    <p style="margin:0" id="instruction"></p>
+
+    <form id="otpForm" autocomplete="off" novalidate>
+      <div class="otp-inputs" id="otpInputs" role="group"></div>
+      <div class="alert err" id="otpError" role="alert" hidden></div>
+      <div class="alert info" id="otpInfo" role="status" hidden></div>
+      <div class="timer">
+        <div class="timer-row"><span class="muted" data-p="time_left">Kalan süre</span><strong id="timerText">03:00</strong></div>
+        <div class="tbar" id="bar"><div id="barFill"></div></div>
+      </div>
+      <button class="primary full" type="submit" id="verifyBtn" disabled data-p="confirm">Onayla</button>
+    </form>
+
+    <div class="resend">
+      <span class="muted" data-p="no_code">Kod gelmedi mi?</span>
+      <button class="link-btn" id="resendBtn" type="button" disabled></button>
+    </div>
+    <button class="ghost" id="cancelBtn" type="button" data-p="cancel">İşlemi iptal et</button>
+
+    <div class="overlay" id="overlay" hidden>
+      <div id="overlayIcon"><div class="spinner"></div></div>
+      <div>
+        <div style="font-weight:700;font-size:17px" id="overlayTitle"></div>
+        <div class="muted small" id="overlayText"></div>
+      </div>
+    </div>
+  </main>
+  <p class="muted small" style="text-align:center" data-p="never_share">Bu kodu kimseyle paylaşma. Bankan veya barınak bu kodu asla sormaz.</p>
+</div>
+
+<script src="{{ url_for('static', filename='pay.js') }}"></script>
+<script>PayPages.verify();</script>
+</body>
+</html>

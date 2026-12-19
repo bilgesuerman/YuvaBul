@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YuvaBul · AI Barınak Eşleştirici</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">🏠</span>
+    <div>
+      <h1>YuvaBul</h1>
+      <p data-i18n="tagline">KKTC barınak hayvanları için yapay zekâ destekli sahiplendirme asistanı</p>
+    </div>
+  </div>
+  <div class="lang">
+    <button data-lang="tr" class="on">TR</button>
+    <button data-lang="en">EN</button>
+  </div>
+</header>
+
+<div class="demo-banner" data-i18n="demo">Bu demo örnek (kurgusal) hayvan verisi kullanır. Gerçek bir barınakla bağlantılı değildir.</div>
+
+<nav class="tabs">
+  <button class="tab on" data-tab="match" data-i18n="tab_match">🔍 Bana uygun hayvanı bul</button>
+  <button class="tab" data-tab="ad" data-i18n="tab_ad">✍️ Sahiplendirme ilanı yaz</button>
+  <button class="tab" data-tab="all" data-i18n="tab_all">🐾 Tüm hayvanlar</button>
+  <button class="tab" data-tab="donate" data-i18n="tab_donate">💝 Bağış yap</button>
+</nav>
+
+<main>
+  <!-- MATCH -->
+  <section id="tab-match" class="panel on">
+    <form id="match-form" class="card">
+      <label class="big" for="story" data-i18n="story_label">Bize hayatını anlat</label>
+      <textarea id="story" rows="4" data-i18n-ph="story_ph" placeholder="Örn: Lefkoşa'da küçük bir dairede yaşıyorum, gün boyu işteyim, hafta sonları sahilde yürümeyi seviyorum..."></textarea>
+      <div class="chips" id="examples"></div>
+
+      <div class="grid">
+        <label><span data-i18n="home">Ev tipi</span>
+          <select id="home">
+            <option value="apartment" data-i18n="home_apartment">Daire</option>
+            <option value="house_small" data-i18n="home_small">Bahçesiz ev</option>
+            <option value="house_garden" data-i18n="home_garden">Bahçeli ev</option>
+          </select>
+        </label>
+        <label><span data-i18n="hours">Günde kaç saat evde değilsin?</span>
+          <input id="hours_away" type="number" min="0" max="16" value="8">
+        </label>
+        <label><span data-i18n="activity">Hareket seviyen</span>
+          <select id="activity">
+            <option value="low" data-i18n="act_low">Sakin</option>
+            <option value="medium" selected data-i18n="act_med">Orta</option>
+            <option value="high" data-i18n="act_high">Çok aktif</option>
+          </select>
+        </label>
+        <label><span data-i18n="pets">Evde başka hayvan var mı?</span>
+          <select id="other_pets">
+            <option value="none" data-i18n="pets_none">Yok</option>
+            <option value="dog" data-i18n="pets_dog">Köpek</option>
+            <option value="cat" data-i18n="pets_cat">Kedi</option>
+            <option value="both" data-i18n="pets_both">İkisi de</option>
+          </select>
+        </label>
+        <label><span data-i18n="exp">Deneyim</span>
+          <select id="experience">
+            <option value="first" data-i18n="exp_first">İlk hayvanım olacak</option>
+            <option value="some" data-i18n="exp_some">Biraz deneyimim var</option>
+            <option value="experienced" data-i18n="exp_lot">Çok deneyimliyim</option>
+          </select>
+        </label>
+        <label><span data-i18n="pref">Tercih</span>
+          <select id="preference">
+            <option value="any" data-i18n="pref_any">Fark etmez</option>
+            <option value="dog" data-i18n="pref_dog">Köpek</option>
+            <option value="cat" data-i18n="pref_cat">Kedi</option>
+          </select>
+        </label>
+        <label class="check"><input id="kids" type="checkbox"> <span data-i18n="kids">Evde çocuk var</span></label>
+      </div>
+      <button class="primary" type="submit" data-i18n="find">Eşleşmeleri bul</button>
+    </form>
+    <div id="match-result"></div>
+  </section>
+
+  <!-- AD -->
+  <section id="tab-ad" class="panel">
+    <form id="ad-form" class="card">
+      <label class="big" data-i18n="ad_title">Fotoğraftan sahiplendirme ilanı</label>
+      <p class="muted" data-i18n="ad_desc">Barınak gönüllüleri için: fotoğraf yükle, birkaç not yaz, yapay zekâ sosyal medyaya hazır bir ilan yazsın.</p>
+      <div class="ad-grid">
+        <label class="drop" id="drop">
+          <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+          <img id="preview" alt="" hidden>
+          <span id="drop-text" data-i18n="drop">📷 Fotoğraf seç (isteğe bağlı)</span>
+        </label>
+        <div class="stack">
+          <label><span data-i18n="prefill">Listeden doldur</span>
+            <select id="prefill"><option value="">—</option></select>
+          </label>
+          <label><span data-i18n="name">Adı</span><input id="ad-name" maxlength="60"></label>
+          <div class="row2">
+            <label><span data-i18n="species">Tür</span>
+              <select id="ad-species">
+                <option value="dog" data-i18n="pref_dog">Köpek</option>
+                <option value="cat" data-i18n="pref_cat">Kedi</option>
+              </select>
+            </label>
+            <label><span data-i18n="age">Yaş</span><input id="ad-age" maxlength="20"></label>
+          </div>
+          <label><span data-i18n="traits">Kişilik ve notlar</span>
+            <textarea id="ad-traits" rows="4" maxlength="800"></textarea>
+          </label>
+        </div>
+      </div>
+      <button class="primary" type="submit" data-i18n="write">İlanı yaz</button>
+    </form>
+    <div id="ad-result"></div>
+  </section>
+
+  <!-- ALL -->
+  <section id="tab-all" class="panel">
+    <div id="all-grid" class="animal-grid"></div>
+  </section>
+
+  <!-- DONATE -->
+  <section id="tab-donate" class="panel">
+    <div class="card raised">
+      <div>
+        <div class="big-num" id="raised-total">$0</div>
+        <div class="muted" id="raised-text"></div>
+      </div>
+      <span class="badge" id="pay-mode-badge"></span>
+    </div>
+
+    <form id="donate-form" class="donate" novalidate>
+      <div class="card">
+        <label class="big" data-i18n="don_title">Barınağa destek ol</label>
+        <p class="muted" data-i18n="don_desc">Bağışın mama, aşı ve veteriner masraflarına gider. İstersen belirli bir hayvana destek olabilirsin.</p>
+
+        <label><span data-i18n="don_for">Kime destek olmak istersin?</span>
+          <select id="don-animal"><option value="" data-i18n="don_general">🏠 Genel barınak ihtiyaçları</option></select>
+        </label>
+
+        <div id="don-items" class="don-items"></div>
+
+        <div class="row2 gap-top">
+          <label><span data-i18n="don_name">Ad soyad</span><input id="don-name" autocomplete="name" maxlength="80"></label>
+          <label><span data-i18n="don_email">E-posta (isteğe bağlı)</span><input id="don-email" type="email" autocomplete="email" maxlength="120"></label>
+        </div>
+        <label class="gap-top"><span data-i18n="don_phone">Cep telefonu (doğrulama kodu buraya gönderilir)</span>
+          <input id="don-phone" type="tel" autocomplete="tel" placeholder="+90 533 123 45 67">
+        </label>
+
+        <!-- Stripe mode: the card is entered on Stripe's own payment page, never on our server -->
+        <div class="gap-top stripe-note" id="stripe-field" hidden>
+          <span class="stripe-logo">stripe</span>
+          <span data-i18n="don_stripe_note">Kart bilgilerini Stripe'ın güvenli ödeme sayfasında gireceksin. Ardından SMS koduyla onaylayacaksın.</span>
+        </div>
+        <!-- Demo mode: no card number is typed, a test card is chosen -->
+        <div class="gap-top" id="demo-field" hidden>
+          <span class="field-label" data-i18n="don_demo_cards">Demo kartları (gerçek para çekilmez)</span>
+          <div class="saved-cards" id="demo-cards"></div>
+        </div>
+      </div>
+
+      <aside class="card basket">
+        <h3 data-i18n="don_basket">Bağış sepeti</h3>
+        <div id="basket-lines" class="muted"></div>
+        <div class="total"><span data-i18n="don_total">Toplam</span><span id="don-total">$0</span></div>
+        <div class="error" id="don-error" hidden></div>
+        <button class="primary full" type="submit" id="don-btn" disabled></button>
+        <p class="muted small" data-i18n="don_secure">🔒 Ödeme, telefonuna gelen SMS koduyla onaylanınca tahsil edilir.</p>
+      </aside>
+    </form>
+  </section>
+</main>
+
+<footer data-i18n="ethics">Yapay zekâ yalnızca öneri sunar. Son kararı, adayla tanıştıktan sonra barınak verir.</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
